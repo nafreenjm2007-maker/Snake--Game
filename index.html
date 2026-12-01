@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Game — Internship Project</title>
+  <!-- Link our external CSS file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-container">
+    <!-- Header with title and live scoreboards -->
+    <header class="game-header">
+      <h1>Snake Game</h1>
+      <div class="scoreboard">
+        <div class="score-box">
+          <span class="label">Score</span>
+          <span id="score" class="value">0</span>
+        </div>
+        <div class="score-box">
+          <span class="label">High Score</span>
+          <span id="highScore" class="value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Canvas wrapper holds the game board and overlay messages -->
+    <section class="board-wrapper">
+      <!-- HTML5 Canvas where the snake and food are drawn -->
+      <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+      <!-- Overlay for Start, Pause, and Game Over messages -->
+      <div id="overlay" class="overlay">
+        <h2 id="overlayTitle">Ready to Play?</h2>
+        <p id="overlayMessage">Use Arrow keys or WASD to move. Press Space to pause.</p>
+        <button id="startBtn" class="btn">Start Game</button>
+      </div>
+    </section>
+
+    <!-- Action buttons for desktop/mobile -->
+    <div class="controls-bar">
+      <button id="pauseBtn" class="btn btn-secondary" disabled>Pause</button>
+      <button id="restartBtn" class="btn btn-secondary">Restart</button>
+    </div>
+
+    <!-- On-screen directional pad for mobile / touch devices -->
+    <section class="touch-controls" aria-label="Touch Controls">
+      <button class="dpad-btn up" data-dir="UP" aria-label="Move Up">▲</button>
+      <div class="dpad-middle">
+        <button class="dpad-btn left" data-dir="LEFT" aria-label="Move Left">◀</button>
+        <button class="dpad-btn down" data-dir="DOWN" aria-label="Move Down">▼</button>
+        <button class="dpad-btn right" data-dir="RIGHT" aria-label="Move Right">▶</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Link our external JavaScript file at the end so HTML loads first -->
+  <script src="script.js"></script>
+</body>
+</html>
